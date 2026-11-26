@@ -1,0 +1,37 @@
+{
+  "dataset": "HoloAssist",
+  "release_used": "third-party compressed HoloAssist repackaging",
+  "official_project": "https://holoassist.github.io/",
+  "repackaging_project": "https://huggingface.co/datasets/jeffhong98/holoassist-compressed",
+  "data_license": "CDLA-Permissive-2.0",
+  "sessions": [
+    {
+      "id": "R0027-12-GoPro",
+      "split": "validation",
+      "purpose": "3 scored development cases",
+      "video_url": "https://huggingface.co/datasets/jeffhong98/holoassist-compressed/resolve/main/videos/validation/R0027-12-GoPro.mp4",
+      "video_sha256": "e306a2b997055752113689569faf9728e30cbfb4ae66420dac10904b1ec5cd5e",
+      "sensor_table_url": "https://huggingface.co/datasets/jeffhong98/holoassist-compressed/resolve/main/data/validation/R0027-12-GoPro.parquet",
+      "sensor_table_sha256": "c5aeb20aa92420d8cf10737629f27554107196824377314ad32ce7ca3b6d18f5"
+    },
+    {
+      "id": "z139-aug-15-22-nespresso",
+      "split": "validation",
+      "purpose": "P11 contact review and valid snapshot; candidate boxes pending",
+      "video_url": "https://huggingface.co/datasets/jeffhong98/holoassist-compressed/resolve/main/videos/validation/z139-aug-15-22-nespresso.mp4",
+      "video_sha256": "3c2f70ff24c04682785bf3f1976198fd39d6c563a5b7f9e25188ff94aed61755",
+      "sensor_table_url": "https://huggingface.co/datasets/jeffhong98/holoassist-compressed/resolve/main/data/validation/z139-aug-15-22-nespresso.parquet",
+      "sensor_table_sha256": "cab129fa0775b1d24cb4059ab1476488339dfafa480ca0fc4a76f0803b1a40f8"
+    }
+  ],
+  "metadata_tables": [
+    {
+      "url": "https://huggingface.co/datasets/jeffhong98/holoassist-compressed/resolve/main/meta/sessions.parquet",
+      "sha256": "7f465d3b197408ef39b23dfea3d1a63e221767bb8c7a7517851a0069e273c3a0"
+    },
+    {
+      "url": "https://huggingface.co/datasets/jeffhong98/holoassist-compressed/resolve/main/meta/annotations.parquet",
+      "sha256": "0bf28bee3cda543327d46b9d7627ab65569133bb8c68fdc7a3b2b16e5269eb17"
+    }
+  ]
+}

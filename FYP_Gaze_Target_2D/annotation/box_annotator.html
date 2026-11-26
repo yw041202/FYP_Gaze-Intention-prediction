@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>候选物体标注</title>
+  <style>
+    :root { font-family: system-ui, "Microsoft YaHei", sans-serif; color: #1d3344; background: #f1f5f8; }
+    main { max-width: 900px; padding: 24px 16px; margin: auto; }
+    h1 { font-size: 1.7rem; margin-bottom: 8px; }
+    .panel { background: white; border: 1px solid #cedce5; border-radius: 10px; padding: 16px; margin-block: 16px; }
+    label { display: block; margin: 10px 0; }
+    input, button { font: inherit; }
+    button { padding: 7px 13px; cursor: pointer; border: 1px solid #215162; border-radius: 5px; color: #173949; background: white; }
+    button.primary { color: white; background: #12656c; }
+    button:disabled { opacity: .5; cursor: default; }
+    canvas { display: block; max-width: 100%; height: auto; margin: 12px auto; image-rendering: pixelated; touch-action: none; cursor: crosshair; }
+    canvas[hidden] { display: none; }
+    #status { color: #0b5d63; min-height: 1.5em; }
+    li { font-variant-numeric: tabular-nums; padding-block: 3px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>在截止画面上框出候选物体</h1>
+  <p>选一张编号的截止图，拖出矩形，再保存候选列表。同一张图上每个物体只画一个框。</p>
+  <section class="panel">
+    <label>截止图 <input id="source" type="file" accept="image/png"></label>
+    <label>标注者代号 <input id="annotator" type="text" maxlength="60" autocomplete="off"></label>
+    <label><input id="blind" type="checkbox"> 画框前未查看该事件的后续画面、目标或成绩</label>
+    <canvas id="canvas" hidden aria-label="拖动鼠标或手指画候选物体框"></canvas>
+    <p id="status" aria-live="polite">等待打开截止图。</p>
+    <ol id="boxes"></ol>
+    <button id="undo" type="button" disabled>撤回上一框</button>
+    <button id="save" class="primary" type="button" disabled>下载 candidates.json</button>
+  </section>
+</main>
+<script>
+"use strict";
+const source = document.querySelector("#source");
+const canvas = document.querySelector("#canvas");
+const context = canvas.getContext("2d");
+const statusText = document.querySelector("#status");
+const boxList = document.querySelector("#boxes");
+const annotator = document.querySelector("#annotator");
+const blind = document.querySelector("#blind");
+const undo = document.querySelector("#undo");
+const save = document.querySelector("#save");
+const zoom = 3;
+let image = null;
+let frame = null;
+let candidates = [];
+let drag = null;
+let selectionSerial = 0;
+
+function repaint() {
+  boxList.replaceChildren();
+  undo.disabled = candidates.length === 0;
+  save.disabled = !frame || candidates.length < 2 || !annotator.value.trim();
+  if (!frame) return;
+  context.imageSmoothingEnabled = false;
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const preview = drag ? [{id:"", bbox_px:orderedBox(drag.start, drag.end)}] : [];
+  for (const candidate of [...candidates, ...preview]) {
+    const [x1,y1,x2,y2] = candidate.bbox_px.map(x => x * zoom);
+    context.strokeStyle = "#fed044";
+    context.lineWidth = 2;
+    context.strokeRect(x1,y1,x2-x1,y2-y1);
+    if (candidate.id) {
+      context.font = "14px system-ui";
+      const labelY = Math.max(15, y1 - 4);
+      context.lineWidth = 4;
+      context.strokeStyle = "#1d3344";
+      context.strokeText(candidate.id, x1 + 2, labelY);
+      context.fillStyle = "#fff";
+      context.fillText(candidate.id, x1 + 2, labelY);
+    }
+  }
+  for (const candidate of candidates) {
+    const item = document.createElement("li");
+    item.textContent = candidate.id + " [" + candidate.bbox_px.join(", ") + "]";
+    boxList.append(item);
+  }
+}
+
+source.addEventListener("change", async () => {
+  const serial = ++selectionSerial;
+  const file = source.files[0];
+  frame = null;
+  image = null;
+  candidates = [];
+  drag = null;
+  blind.checked = false;
+  canvas.hidden = true;
+  repaint();
+  if (!file) {
+    statusText.textContent = "等待打开截止图。";
+    return;
+  }
+  const match = /^([A-Za-z0-9][A-Za-z0-9_-]*)_(\d+)\.png$/i.exec(file.name);
+  if (!match) {
+    statusText.textContent = "请使用准备脚本导出的编号 PNG，文件名形如 P11_2664.png。";
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const nextImage = new Image();
+    nextImage.src = url;
+    await nextImage.decode();
+    if (serial !== selectionSerial) return;
+    image = nextImage;
+    frame = {sample_id:match[1], image_file:file.name, frame_index:Number(match[2]),
+             image_size_px:[image.naturalWidth, image.naturalHeight]};
+    canvas.width = image.naturalWidth * zoom;
+    canvas.height = image.naturalHeight * zoom;
+    canvas.hidden = false;
+    statusText.textContent = file.name + " 已打开，至少保存两个可区分的候选。";
+    repaint();
+  } catch {
+    if (serial === selectionSerial) statusText.textContent = "无法读入这张图片。";
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+});
+
+function position(event) {
+  const rect = canvas.getBoundingClientRect();
+  const [width,height] = frame.image_size_px;
+  return [
+    Math.max(0, Math.min(width, Math.round((event.clientX - rect.left) * width / rect.width))),
+    Math.max(0, Math.min(height, Math.round((event.clientY - rect.top) * height / rect.height)))
+  ];
+}
+
+function orderedBox(start,end) {
+  return [Math.min(start[0],end[0]), Math.min(start[1],end[1]),
+          Math.max(start[0],end[0]), Math.max(start[1],end[1])];
+}
+
+canvas.addEventListener("pointerdown", event => {
+  if (!frame || drag || event.button !== 0) return;
+  const point = position(event);
+  drag = {pointerId:event.pointerId, start:point, end:point};
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener("pointermove", event => {
+  if (!drag || drag.pointerId !== event.pointerId) return;
+  drag.end = position(event);
+  repaint();
+});
+canvas.addEventListener("pointerup", event => {
+  if (!drag || drag.pointerId !== event.pointerId) return;
+  const box = orderedBox(drag.start, position(event));
+  drag = null;
+  if (box[2] > box[0] && box[3] > box[1]) {
+    const id = "obj_" + String(candidates.length + 1).padStart(2,"0");
+    candidates.push({id, bbox_px:box});
+  }
+  repaint();
+});
+canvas.addEventListener("pointercancel", () => { drag = null; repaint(); });
+annotator.addEventListener("input", repaint);
+undo.addEventListener("click", () => { candidates.pop(); repaint(); });
+save.addEventListener("click", () => {
+  if (save.disabled) return;
+  const payload = {...frame, candidate_annotator:annotator.value.trim(),
+                   candidates_annotated_without_future:blind.checked, candidates};
+  const file = new Blob([JSON.stringify(payload,null,2) + "\n"], {type:"application/json"});
+  const url = URL.createObjectURL(file);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "candidates.json";
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  statusText.textContent = "已导出 candidates.json，共 " + candidates.length + " 个候选框。";
+});
+</script>
+</body>
+</html>

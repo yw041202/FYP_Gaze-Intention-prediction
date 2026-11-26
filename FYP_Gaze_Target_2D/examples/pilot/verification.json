@@ -1,0 +1,91 @@
+{
+  "checks_passed": true,
+  "frozen_file_sha256_verified": true,
+  "baseline_sha256_verified": true,
+  "all_10_source_records_matched": true,
+  "eligible_checks": [
+    {
+      "pilot_id": "P06",
+      "source_annotation_match": true,
+      "past_only_and_age_100ms": true,
+      "contact_bracket_width_s": 0.16352938960972097,
+      "lead_interval_s": [
+        0.30000000000001137,
+        0.46352938960973233
+      ],
+      "frame_matches_video": true,
+      "sensor_values_match_parquet": true,
+      "formal_evaluator_rejects_unreviewed_annotation": true,
+      "candidate_count": 5,
+      "max_source_age_ms": 48.9634
+    },
+    {
+      "pilot_id": "P07",
+      "source_annotation_match": true,
+      "past_only_and_age_100ms": true,
+      "contact_bracket_width_s": 0.16352938960972097,
+      "lead_interval_s": [
+        0.30000000000001137,
+        0.46352938960973233
+      ],
+      "frame_matches_video": true,
+      "sensor_values_match_parquet": true,
+      "formal_evaluator_rejects_unreviewed_annotation": true,
+      "candidate_count": 6,
+      "max_source_age_ms": 39.0379
+    },
+    {
+      "pilot_id": "P09",
+      "source_annotation_match": true,
+      "past_only_and_age_100ms": true,
+      "contact_bracket_width_s": 0.16352938960972097,
+      "lead_interval_s": [
+        0.30000000000001137,
+        0.46352938960973233
+      ],
+      "frame_matches_video": true,
+      "sensor_values_match_parquet": true,
+      "formal_evaluator_rejects_unreviewed_annotation": true,
+      "candidate_count": 6,
+      "max_source_age_ms": 36.5845
+    }
+  ],
+  "P10_fixed_cutoff_audit": [
+    {
+      "frame": 9189,
+      "time_s": 375.6678902809426,
+      "source_age_ms": {
+        "tick_100ns": 67.9411,
+        "camera_tick_100ns": 90.5855,
+        "gaze_tick_100ns": 4.1682,
+        "left_hand": -13.9283,
+        "right_hand": -13.9283
+      },
+      "reasons": [
+        "left:future_or_stale",
+        "right:future_or_stale"
+      ]
+    },
+    {
+      "frame": 9190,
+      "time_s": 375.708772628345,
+      "source_age_ms": {
+        "tick_100ns": 27.0588,
+        "camera_tick_100ns": 90.5855,
+        "gaze_tick_100ns": 4.1682,
+        "left_hand": -13.9283,
+        "right_hand": -13.9283
+      },
+      "reasons": [
+        "left:future_or_stale",
+        "right:future_or_stale"
+      ]
+    }
+  ],
+  "data_sha256": {
+    "R0027-12-GoPro.mp4": "e306a2b997055752113689569faf9728e30cbfb4ae66420dac10904b1ec5cd5e",
+    "R0027-12-GoPro.parquet": "c5aeb20aa92420d8cf10737629f27554107196824377314ad32ce7ca3b6d18f5",
+    "annotations.parquet": "0bf28bee3cda543327d46b9d7627ab65569133bb8c68fdc7a3b2b16e5269eb17",
+    "sessions.parquet": "7f465d3b197408ef39b23dfea3d1a63e221767bb8c7a7517851a0069e273c3a0"
+  }
+}

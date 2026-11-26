@@ -1,0 +1,260 @@
+{
+  "date_beijing": "2026-11-26",
+  "scope": "one-session assistant-annotated development feasibility pilot",
+  "sample_size_screened": 10,
+  "selected_source_event_ids": [
+    6,
+    124,
+    22,
+    146,
+    81,
+    84,
+    178,
+    180,
+    106,
+    193
+  ],
+  "selection": "first grab for each of eight noun categories; add later battery and screw grabs after prior release. Temporal order. No selection using current prediction scores.",
+  "prior_exposure": "P09 repeats the already viewed and scored yellow-grip teaching case; never treat it as held-out.",
+  "not_blinded": true,
+  "independent_human_review": false,
+  "new_contact_eligibility": "A new hand-object contact after a no-contact interval, target separately visible at the cutoff, >=2 observable candidates. Already-held same-target regrasp and indistinguishable components excluded from primary cohort.",
+  "contact_rule": "visual no-clear-contact/clear-contact bracket <=0.20s, not a touch sensor measurement; inference cutoff = lower bracket -0.3s",
+  "sensor_rule": "all used source timestamps <= cutoff; age <=100ms; gaze and at least one palm finite/in frame; candidate boxes painted on selected RGB frame",
+  "candidate_rule": "manual visible separable loose items; supports excluded; preserve exclusions and out-of-set cases",
+  "conditions": [
+    "center",
+    "hands",
+    "hands_gaze",
+    "hands_center"
+  ],
+  "sigma": 0.15,
+  "gaze_weight": 0.5,
+  "baseline_sha256": "a57205f96710308b328b17c5ac0c5e2f14c7a6931e08e21fc7f2d3977f458e89",
+  "no_parameter_tuning": true,
+  "primary_denominator": "same eligible events for every condition; all screened events and exclusion reasons also reported",
+  "forbidden_claims": [
+    "independent test performance",
+    "cross-person or cross-scene generalization",
+    "psychological causality",
+    "gaze efficacy from a single session"
+  ],
+  "events": [
+    {
+      "pilot_id": "P01",
+      "source_event_id": 6,
+      "source_start_s": 17.0,
+      "source_end_s": 22.175,
+      "source_noun": "gopro",
+      "previously_exposed_demo": false
+    },
+    {
+      "pilot_id": "P02",
+      "source_event_id": 124,
+      "source_start_s": 43.486,
+      "source_end_s": 45.041,
+      "source_noun": "battery",
+      "previously_exposed_demo": false
+    },
+    {
+      "pilot_id": "P03",
+      "source_event_id": 22,
+      "source_start_s": 68.583,
+      "source_end_s": 70.802,
+      "source_noun": "battery_door",
+      "previously_exposed_demo": false
+    },
+    {
+      "pilot_id": "P04",
+      "source_event_id": 146,
+      "source_start_s": 167.578,
+      "source_end_s": 168.686,
+      "source_noun": "leg",
+      "previously_exposed_demo": false
+    },
+    {
+      "pilot_id": "P05",
+      "source_event_id": 81,
+      "source_start_s": 290.014,
+      "source_end_s": 291.445,
+      "source_noun": "sd_card",
+      "previously_exposed_demo": false
+    },
+    {
+      "pilot_id": "P06",
+      "source_event_id": 84,
+      "source_start_s": 294.719,
+      "source_end_s": 295.643,
+      "source_noun": "battery",
+      "previously_exposed_demo": false
+    },
+    {
+      "pilot_id": "P07",
+      "source_event_id": 178,
+      "source_start_s": 333.118,
+      "source_end_s": 334.931,
+      "source_noun": "mounting_peg",
+      "previously_exposed_demo": false
+    },
+    {
+      "pilot_id": "P08",
+      "source_event_id": 180,
+      "source_start_s": 336.97,
+      "source_end_s": 338.647,
+      "source_noun": "screw",
+      "previously_exposed_demo": false
+    },
+    {
+      "pilot_id": "P09",
+      "source_event_id": 106,
+      "source_start_s": 368.561,
+      "source_end_s": 370.71,
+      "source_noun": "handheld_grip",
+      "previously_exposed_demo": true
+    },
+    {
+      "pilot_id": "P10",
+      "source_event_id": 193,
+      "source_start_s": 376.166,
+      "source_end_s": 378.58,
+      "source_noun": "screw",
+      "previously_exposed_demo": false
+    }
+  ],
+  "all_source_grabs": [
+    {
+      "event_id": 6,
+      "start_s": 17.0,
+      "end_s": 22.175,
+      "verb": "grab",
+      "noun": "gopro"
+    },
+    {
+      "event_id": 121,
+      "start_s": 23.539,
+      "end_s": 25.667,
+      "verb": "grab",
+      "noun": "gopro"
+    },
+    {
+      "event_id": 124,
+      "start_s": 43.486,
+      "end_s": 45.041,
+      "verb": "grab",
+      "noun": "battery"
+    },
+    {
+      "event_id": 22,
+      "start_s": 68.583,
+      "end_s": 70.802,
+      "verb": "grab",
+      "noun": "battery_door"
+    },
+    {
+      "event_id": 34,
+      "start_s": 106.083,
+      "end_s": 108.165,
+      "verb": "grab",
+      "noun": "gopro"
+    },
+    {
+      "event_id": 138,
+      "start_s": 109.52,
+      "end_s": 111.472,
+      "verb": "grab",
+      "noun": "gopro"
+    },
+    {
+      "event_id": 37,
+      "start_s": 117.855,
+      "end_s": 118.792,
+      "verb": "grab",
+      "noun": "gopro"
+    },
+    {
+      "event_id": 141,
+      "start_s": 126.137,
+      "end_s": 131.529,
+      "verb": "grab",
+      "noun": "gopro"
+    },
+    {
+      "event_id": 146,
+      "start_s": 167.578,
+      "end_s": 168.686,
+      "verb": "grab",
+      "noun": "leg"
+    },
+    {
+      "event_id": 54,
+      "start_s": 183.267,
+      "end_s": 184.943,
+      "verb": "grab",
+      "noun": "battery_door"
+    },
+    {
+      "event_id": 74,
+      "start_s": 261.59,
+      "end_s": 263.663,
+      "verb": "grab",
+      "noun": "battery_door"
+    },
+    {
+      "event_id": 164,
+      "start_s": 266.098,
+      "end_s": 268.627,
+      "verb": "grab",
+      "noun": "battery"
+    },
+    {
+      "event_id": 81,
+      "start_s": 290.014,
+      "end_s": 291.445,
+      "verb": "grab",
+      "noun": "sd_card"
+    },
+    {
+      "event_id": 84,
+      "start_s": 294.719,
+      "end_s": 295.643,
+      "verb": "grab",
+      "noun": "battery"
+    },
+    {
+      "event_id": 178,
+      "start_s": 333.118,
+      "end_s": 334.931,
+      "verb": "grab",
+      "noun": "mounting_peg"
+    },
+    {
+      "event_id": 180,
+      "start_s": 336.97,
+      "end_s": 338.647,
+      "verb": "grab",
+      "noun": "screw"
+    },
+    {
+      "event_id": 106,
+      "start_s": 368.561,
+      "end_s": 370.71,
+      "verb": "grab",
+      "noun": "handheld_grip"
+    },
+    {
+      "event_id": 193,
+      "start_s": 376.166,
+      "end_s": 378.58,
+      "verb": "grab",
+      "noun": "screw"
+    },
+    {
+      "event_id": 110,
+      "start_s": 384.825,
+      "end_s": 389.325,
+      "verb": "grab",
+      "noun": "handheld_grip"
+    }
+  ],
+  "prepare_compute_seconds": 1.2564447000040673
+}

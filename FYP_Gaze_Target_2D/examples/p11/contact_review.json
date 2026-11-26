@@ -1,0 +1,53 @@
+{
+  "event_id": "P11",
+  "session_id": "z139-aug-15-22-nespresso",
+  "source_event_id": 38,
+  "reviewer": "user",
+  "status": "contact_and_input_valid_candidate_annotations_pending",
+  "confirmed_contact_bracket_0based": [
+    2673,
+    2677
+  ],
+  "confirmed_contact_bracket_s": [
+    91.91049141192126,
+    92.04803049371986
+  ],
+  "target_object_confirmed_in_chat": "white coffee cup",
+  "contact_interval_width_s": 0.1375390817986073,
+  "pilot_contact_interval_limit_s": 0.2,
+  "cutoff_s": 91.61049141192126,
+  "cutoff_tick_100ns": 637961676963609601,
+  "snapshot": {
+    "frame_index": 2664,
+    "time_s": 91.60102847787438,
+    "hand_points_uv": {
+      "right": [
+        0.6723459367986678,
+        0.49161738279030526
+      ]
+    },
+    "gaze_uv": [
+      0.52924644947052,
+      0.7204207181930542
+    ],
+    "source_ticks_100ns": {
+      "tick_100ns": 637961676963514972,
+      "camera_tick_100ns": 637961676963451927,
+      "gaze_tick_100ns": 637961676963348592,
+      "right_tick_100ns": 637961676963522266
+    },
+    "source_age_ms": {
+      "tick_100ns": 9.4629,
+      "camera_tick_100ns": 15.7674,
+      "gaze_tick_100ns": 26.1009,
+      "right_tick_100ns": 8.7335
+    }
+  },
+  "share_with_candidate_annotator": "P11_2664.png",
+  "scoring_ready": false,
+  "pending": [
+    "candidate_boxes",
+    "target_candidate_id_mapping"
+  ],
+  "supersedes": "P11_user_review.json"
+}

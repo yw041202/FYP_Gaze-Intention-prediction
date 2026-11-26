@@ -1,0 +1,46 @@
+{
+  "sample_id": "P11",
+  "session_id": "z139-aug-15-22-nespresso",
+  "source_event_id": 38,
+  "contact_interval_frames": [
+    2673,
+    2677
+  ],
+  "contact_interval_s": [
+    91.91049141192126,
+    92.04803049371986
+  ],
+  "video_start_tick_100ns": 637961676047504687,
+  "inference_time_s": 91.61049141192126,
+  "inference_tick_100ns": 637961676963609601,
+  "frame_index": 2664,
+  "frame_time_s": 91.60102847787438,
+  "image_file": "P11_2664.png",
+  "image_size_px": [
+    256,
+    144
+  ],
+  "image_sha256": "24d9aba444c6a3405737abfab409dcfc9569aa1ea2f8508906241f91ea8084c6",
+  "source_ticks_100ns": {
+    "rgb": 637961676963514972,
+    "camera": 637961676963451927,
+    "gaze": 637961676963348592,
+    "hand": [
+      637961676963522266
+    ]
+  },
+  "hand_sides": [
+    "right"
+  ],
+  "hand_points_uv": [
+    [
+      0.6723459367986678,
+      0.49161738279030526
+    ]
+  ],
+  "gaze_uv": [
+    0.52924644947052,
+    0.7204207181930542
+  ],
+  "gaze_projection_distance_m": 0.5
+}

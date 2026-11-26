@@ -1,0 +1,9 @@
+{
+  "sample_id": "P11",
+  "target_reviewer": "",
+  "contact_confirmed": false,
+  "annotation_status": "pending",
+  "ground_truth_id": null,
+  "candidate_sha256": "",
+  "evidence_note": ""
+}

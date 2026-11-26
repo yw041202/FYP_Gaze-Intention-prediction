@@ -1,0 +1,13 @@
+{
+  "examples/pilot/P06.json": "a8097ebdb91606850d52ce61f4a5ecdbdc330aa136865195854a4bc242545f36",
+  "examples/pilot/P07.json": "632d248a896c154278f09bd18ee19ad336e90da63da8749cc88597c96a8c3fdd",
+  "examples/pilot/P09.json": "5784bcfd41c3473b34d5ec231606b1871378ca33207948f0038927e6fa7dc347",
+  "examples/pilot/targets.json": "337fbf7a8aa8a2381a605a1482ba93b14cdc835de4f9bbe9b3700fd54e06b55e",
+  "examples/pilot/expected_predictions.csv": "e0d206f61c5418d319a47761243b9d1f5de3801a1f63cf428e3c713da2c68618",
+  "examples/pilot/protocol_frozen.json": "c6bb604771b72320bb5059cd0cb5d0a34a440d3752ee177a2a4da9d2479b7448",
+  "examples/pilot/all_10_screening.csv": "bade0de4921bbd90826f735447a720b346e79e644a85671811358f033c83c713",
+  "examples/pilot/candidate_scores.csv": "f89a5e369d4f61bc25ba7dccae940d0d990763d392e2e3387d0dc177576c9631",
+  "examples/pilot/summary.json": "a7b3e4eeb7f0bd2eeea1424dc2dfc78718baf5337d29b9a6a87f445bac086cbe",
+  "examples/pilot/verification.json": "95fd98e47c44b839cd6793290dff080e38cebc7c2b391e6376695c01841e1e29",
+  "tools/score_targets.py": "a57205f96710308b328b17c5ac0c5e2f14c7a6931e08e21fc7f2d3977f458e89"
+}

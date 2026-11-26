@@ -1,0 +1,66 @@
+{
+  "scope": "assistant non-blinded single-session development feasibility pilot; not held-out test",
+  "screened": 10,
+  "eligible": 3,
+  "excluded": 7,
+  "annotation_yield": 0.3,
+  "previously_scored_eligible": 1,
+  "exclusion_primary_reason_counts": {
+    "held_object_or_component": 4,
+    "target_not_reliably_separable": 2,
+    "no_common_past_snapshot": 1
+  },
+  "conditions": {
+    "center": {
+      "correct": 0,
+      "n": 3,
+      "accuracy": 0.0,
+      "ties": 1
+    },
+    "hands": {
+      "correct": 1,
+      "n": 3,
+      "accuracy": 0.3333333333333333,
+      "ties": 0
+    },
+    "hands_gaze": {
+      "correct": 2,
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "ties": 0
+    },
+    "hands_center": {
+      "correct": 0,
+      "n": 3,
+      "accuracy": 0.0,
+      "ties": 0
+    }
+  },
+  "new_cases_only": {
+    "center": {
+      "correct": 0,
+      "n": 2,
+      "accuracy": 0.0
+    },
+    "hands": {
+      "correct": 1,
+      "n": 2,
+      "accuracy": 0.5
+    },
+    "hands_gaze": {
+      "correct": 2,
+      "n": 2,
+      "accuracy": 1.0
+    },
+    "hands_center": {
+      "correct": 0,
+      "n": 2,
+      "accuracy": 0.0
+    }
+  },
+  "paired_changes": {
+    "hands_to_hands_gaze_wrong_to_right": 1,
+    "hands_to_hands_gaze_right_to_wrong": 0
+  },
+  "scoring_compute_seconds": 0.18170480002299882
+}

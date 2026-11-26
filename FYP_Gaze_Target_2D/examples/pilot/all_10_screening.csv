@@ -1,0 +1,11 @@
+﻿pilot_id,source_event_id,source_noun,source_start_s,source_end_s,status,reason_code,reason_zh,previously_exposed_demo,center,hands,hands_gaze,hands_center
+P01,6,gopro,17.0,22.175,excluded,held_object_or_component,相机位于包装内，双手在相机及配件附近操作；无法从此段可靠确定一次满足当前定义的、独立于已接触物体的新目标选择。不能直接使用 grab 开始时刻冒充首次接触。,False,not_scored,not_scored,not_scored,not_scored
+P02,124,battery,43.486,45.041,excluded,held_object_or_component,电池位于左手持有的相机内/开口处，右手操作它；当前“可单独观察的松散物体选择”定义不适用于这一内部零件接触。,False,not_scored,not_scored,not_scored,not_scored
+P03,22,battery_door,68.583,70.802,excluded,held_object_or_component,电池盖属于手中相机上的部件，画面中相机与手持续接触；无法按松散物体候选集合给电池盖建立可靠独立框。,False,not_scored,not_scored,not_scored,not_scored
+P04,146,leg,167.578,168.686,excluded,held_object_or_component,leg 指相机底部的折叠连接脚，非桌腿；属于手中相机的微小部件，持续操作与独立拿取任务不匹配。,False,not_scored,not_scored,not_scored,not_scored
+P05,81,sd_card,290.014,291.445,excluded,target_not_reliably_separable,后续手伸向电池旁的小浅色点，源标签为 SD 卡；截止画面里该点仅数个原始像素，不能可靠确认完整卡片边界并排除高光/背景。保留源标签，不造可靠视觉真值。,False,not_scored,not_scored,not_scored,not_scored
+P06,84,battery,294.719,295.643,eligible_development,visible_new_contact,右手离开相机，接触并拿起桌面电池；截止时电池可单独定位。,False,center_cable,center_cable,battery,center_cable
+P07,178,mounting_peg,333.118,334.931,eligible_development,visible_new_contact,右手从相机附近移至白托盘，拿起右侧黑色安装连接件；该件可与左侧银色配件区分。,False,center_cable,black_mount,black_mount,silver_accessory
+P08,180,screw,336.97,338.647,excluded,target_not_reliably_separable,右手随后去白托盘取螺钉，但截止画面中螺钉与剩余配件/孔位仅相差数像素，无法为独立螺钉画可信边界；不能用整个托盘或整件配件替代螺钉真值。,False,not_scored,not_scored,not_scored,not_scored
+P09,106,handheld_grip,368.561,370.71,eligible_development,visible_new_contact_previously_exposed,右手接触并提起黄色手柄，沿用先前教学样例的候选框和接触范围；已看过旧结果，不是新测试。,True,center_cable,center_cable,paper_stack,center_cable
+P10,193,screw,376.166,378.58,excluded,no_common_past_snapshot,按暂定接触范围向前留 0.3 秒，在 100 毫秒回看窗口内找不到同时满足 gaze、手掌和全部使用源时间戳约束的共同快照；另有螺钉边界难区分问题。,False,not_scored,not_scored,not_scored,not_scored

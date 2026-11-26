@@ -1,0 +1,13 @@
+﻿pilot_id,source_event_id,previously_exposed_demo,condition,prediction,tied,scoring_elapsed_ms,ground_truth,correct,candidate_count
+P06,84,False,center,center_cable,False,0.02859998494386673,battery,False,5
+P06,84,False,hands,center_cable,False,0.008100003469735384,battery,False,5
+P06,84,False,hands_gaze,battery,False,0.010799994925037026,battery,True,5
+P06,84,False,hands_center,center_cable,False,0.009799987310543656,battery,False,5
+P07,178,False,center,center_cable,False,0.020400009816512465,black_mount,False,6
+P07,178,False,hands,black_mount,False,0.007800001185387373,black_mount,True,6
+P07,178,False,hands_gaze,black_mount,False,0.01170000177808106,black_mount,True,6
+P07,178,False,hands_center,silver_accessory,False,0.011099997209385037,black_mount,False,6
+P09,106,True,center,center_cable,True,0.026299996534362435,yellow_grip,False,6
+P09,106,True,hands,center_cable,False,0.010199990356341004,yellow_grip,False,6
+P09,106,True,hands_gaze,paper_stack,False,0.014399993233382702,yellow_grip,False,6
+P09,106,True,hands_center,center_cable,False,0.014100020052865148,yellow_grip,False,6
